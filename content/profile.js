@@ -51,8 +51,8 @@ SITE.profile = {
 
   siteUrl: "",                           // your domain once it's live, e.g. "https://kyrilosayman.com"
 
-  // The year shown on the hero panel. Remove this line to use the current year automatically.
-  portfolioYear: 2027,
+  // The year shown on the hero panel and footer follows the current year automatically.
+  // To pin it, add:  portfolioYear: 2026,
 
   // The order of the skill pages. Each name needs a file in content/skills/ and a matching .html page.
   skills: ["web", "graphic", "video", "real-estate"],

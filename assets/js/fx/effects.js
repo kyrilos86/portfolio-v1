@@ -48,16 +48,31 @@
     d.innerHTML = '<img class="bd-a" src="assets/images/nebula.webp" alt="" draggable="false">';
     // optional looping video (content/profile.js → heroVideo). It fades in only once it really plays, so the artwork is the fallback.
     const src = (KA.P || (window.SITE && SITE.profile) || {}).heroVideo;
-    // the moving background is skipped on phones, small screens, low-memory devices and data-saver mode: a still picture scrolls far smoother
-    const c = navigator.connection || {};
-    const light = innerWidth <= 900 || c.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 4) || /(^|-)2g$|3g/.test(c.effectiveType || "");
-    if (src && !light) {
+    // Keep the background video enabled on phones too. Some mobile browsers
+    // block autoplay until the first user interaction, so retry on interaction
+    // and when the page becomes visible again.
+    if (src) {
       const v = document.createElement("video");
-      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = "auto"; v.setAttribute("aria-hidden", "true");
+      // iOS Safari only autoplays when these are real attributes, set before the source
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = "auto"; v.setAttribute("aria-hidden", "true");
+      v.disablePictureInPicture = true;
       v.addEventListener("playing", () => { v.classList.add("on"); v.playbackRate = 0.5; d.classList.add("has-video"); });
       v.addEventListener("error", () => v.remove());
       v.src = src; d.insertBefore(v, d.firstChild);
-      const pl = v.play(); if (pl && pl.catch) pl.catch(() => {});
+      const start = () => {
+        if (document.visibilityState === "hidden" || !v.paused) return;
+        const pl = v.play();
+        if (pl && pl.catch) pl.catch(() => {});
+      };
+      // Try immediately, then retry after a real user gesture (required by
+      // some iOS/Android browsers) and when returning to the page.
+      start();
+      ["touchstart", "pointerdown", "scroll", "click"].forEach((ev) => {
+        addEventListener(ev, start, { passive: true });
+      });
+      document.addEventListener("visibilitychange", start);
+      v.addEventListener("canplay", start);
     }
     document.body.insertBefore(d, document.body.firstChild);
   };

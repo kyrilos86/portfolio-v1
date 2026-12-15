@@ -81,6 +81,6 @@ SITE.clients = [
   "City Mall Shoubra",
   "Panorama Lodge Nuweiba",
   "Old Wolf Pet Store",
-  "Rich Educational Platform",
+  "RYYCH Educational Platform",
   "K Invest Real Estate",
 ];

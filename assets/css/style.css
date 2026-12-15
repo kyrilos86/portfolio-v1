@@ -753,3 +753,9 @@ html[lang="ar"] .copy-btn { font-family: var(--f-body); }
   .p-sub { translate: 0 -11vh; }
   .p-scenes { padding-bottom: clamp(104px, 17vh, 150px); }
 }
+
+/* ── Mobile fixes ───────────────────────────────────────── */
+/* 3-line captions (e.g. "Real Estate Sales") pushed their icon higher than the others */
+@media (max-width: 460px) { .p-scenes:not(.is-single) .p-scene figcaption { min-height: 5.4em; } }
+/* the "drag a card" hint was cut off with "…" on narrow screens */
+@media (max-width: 700px) { .deck-hint { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; font-size: 12px; } }

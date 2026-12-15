@@ -21,7 +21,7 @@ SITE.ui = {
   seeWork: { en: "See my work", ar: "شوف شغلي" },
   letsTalk: { en: "Let's talk", ar: "كلّمني" },
   startProject: { en: "Start a project", ar: "ابدأ مشروع" },
-  skillsCount: { en: "{n} skills", ar: "{n} SKILLS" },
+  skillsCount: { en: "{n} skills", ar: "{n} مهارات" },
 
   // home sections
   whatIDo: { en: "What I do", ar: "بعمل إيه" },
@@ -34,7 +34,7 @@ SITE.ui = {
   certificates: { en: "Certificates", ar: "الشهادات" },
   allCertificates: { en: "See all", ar: "شوف الكل" },
   clients: { en: "Brands I've worked with", ar: "براندات اشتغلت معاها" },
-  addPhoto: { en: "Add your photo: assets/images/profile.jpg", ar: "ضيف صورتك: assets/images/profile.jpg" },
+  addPhoto: { en: "Add your photo: assets/images/profile.webp", ar: "ضيف صورتك: assets/images/profile.webp" },
 
   // portal hero, deck and tables
   scrollOpen: { en: "Scroll to open", ar: "اسكرول عشان تفتح" },
@@ -73,7 +73,7 @@ SITE.ui = {
   selected: { en: "Selected work", ar: "أعمال مختارة" },
   projects: { en: "Projects", ar: "المشاريع" },
   all: { en: "All", ar: "الكل" },
-  sample: { en: "Sample · replace", ar: "مثال · بدّله" },
+  sample: { en: "Sample", ar: "مثال" },
   view: { en: "View", ar: "عرض" },
   play: { en: "Play", ar: "شغّل" },
   brandsTitle: { en: "Brands I've designed for", ar: "براندات صمّمت لها" },
@@ -109,13 +109,13 @@ SITE.ui = {
   gbName: { en: "Your name", ar: "اسمك" },
   gbText: { en: "What would you say about working with me?", ar: "إيه رأيك فيّا وفي شغلي؟" },
   gbSend: { en: "Post", ar: "انشر" },
-  gbThanks: { en: "Thank you, it is on the page.", ar: "شكراً، كلمتك ظهرت." },
+  gbThanks: { en: "Thank you, it is on the page.", ar: "شكرًا، كلمتك ظهرت." },
   gbErr: { en: "Could not post. Try again in a moment.", ar: "مقدرتش أنشر. جرّب كمان شوية." },
   gbEmpty: { en: "Be the first to leave a few words.", ar: "كن أول واحد يكتب كلمة." },
   gbDelete: { en: "Delete", ar: "احذف" },
   gbApprove: { en: "Approve", ar: "وافق" },
   gbPending: { en: "Waiting for approval", ar: "منتظرة موافقتك" },
-  gbSent: { en: "Thank you! It will appear once approved.", ar: "شكراً! هتظهر أول ما تتوافق عليها." },
+  gbSent: { en: "Thank you! It will appear once approved.", ar: "شكرًا! هتظهر أول ما تتوافق عليها." },
   closed: { en: "{n} closed", ar: "{n} اتقفلت" },
 
   // contact
